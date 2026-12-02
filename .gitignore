@@ -9,7 +9,7 @@
 
 
 # accept all test files
-!**/test.txt
+!**/test*.txt
 
 !.gitignore
 !README.md
