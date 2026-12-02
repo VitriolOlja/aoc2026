@@ -16,6 +16,12 @@ And for part b, we reverse the logic, but also make sure to not consider ids tha
 
 ## Day 2
 
+### Part a
 For part a I visualised the problem as a graph, 
 with edge weights being the distance required to travel.
 
+
+### part b
+I first loop over each color occurence, and save the number of occurences in a separate table. 
+Then, the furthest we can move is always 6, to the next of the same color, and then 5 and so on. 
+So we loop until there are no color instructions left, and we always try to pick the best color at each step.
