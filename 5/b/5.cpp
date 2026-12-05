@@ -9,26 +9,16 @@
 #include <stack> 
 
 
-//every button is a function from a screen to a screen
-//a screen is just an integer. 
-// although might be easier to represent as characters? 
-
 
 const std::regex pattern(R"((\[(\d)\])|(\[\*(\d)\])|(\[/(\d)\])|(\[(\d)->(\d)\])|(\[oct\])|(\[bksp\]))");
 
 
 
 int main() {
-  char input[100]; // = "Data: [1][*2] and another [5][*9] here.";
+  char input[100];
 
   std::cin.getline(input, sizeof(input));
    
-  //printf("%s\n", input); 
-  
-  //parse everything betwee  []
-  //
-  //
-  //std::cout << input << std::endl;
   
   
   const std::vector<std::cmatch> matches(
@@ -130,7 +120,6 @@ int main() {
 
   //we need to dfs and keep a stack of values. 
   // we add to the stack if we havent seen the value before. 
-  //
 
   std::bitset<10000> seen;
 
@@ -139,32 +128,25 @@ int main() {
   seen.set(0);
 
 
-
+  
+  uint32_t result = 0;
   while(!vals.empty()) {
     uint32_t value = vals.top();
     vals.pop();
     
     for (std::size_t i = 0; i < functions.size(); i++) {
-      uint32_t result = functions[i](value);
-      if (result >= 10000) {
+      uint32_t new_value = functions[i](value);
+      if (new_value >= 10000) {
         continue;
       }
-      if (!seen.test(result)) {
-        vals.push(result);
-        seen.set(result);
+      if (!seen.test(new_value)) {
+        vals.push(new_value);
+        seen.set(new_value);
+        result += new_value;
       }
     }
 
   }
-
-  uint32_t result = 0;
-
-  for (uint32_t i = 0; i < 10000; i++) {
-    if (seen.test(i) ) {
-      result += i;
-    }
-  }
-  
 
   
   std::cout << result << std::endl;

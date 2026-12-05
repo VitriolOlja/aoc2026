@@ -25,3 +25,14 @@ with edge weights being the distance required to travel.
 I first loop over each color occurence, and save the number of occurences in a separate table. 
 Then, the furthest we can move is always 6, to the next of the same color, and then 5 and so on. 
 So we loop until there are no color instructions left, and we always try to pick the best color at each step.
+
+
+
+## Day 5
+The hardest part about today was parsing the input, and also I was not sure how to represent the functions properly in c 
+without lambda functions. I mean i always could have hardcoded the functions, and solved the problem that way. But I kinda felt 
+that would be against the rules. 
+
+Anyways the solution after regex parsing, for part a is just bruteforcing every 3 button combination.
+
+For part b, I do dfs, and recursively compute on every new value I encounter. 
