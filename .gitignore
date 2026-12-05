@@ -6,7 +6,7 @@
 
 #include all c files
 !**/*.c
-
+!**/*.cpp
 
 # accept all test files
 !**/test*.txt
